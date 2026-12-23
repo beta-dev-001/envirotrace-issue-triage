@@ -3,14 +3,23 @@ from .model import Reading, Summary, Window
 
 
 def summarize(readings: list[Reading], window: Window) -> Summary:
-    # Legacy logic: works only for regularly sampled, complete windows.
-    samples = [
-        reading.temperature_c
-        for reading in readings
-        if reading.usable and window.start <= reading.timestamp < window.end
-    ]
-    if not samples:
-        return Summary(None, 0.0, 0.0, "insufficient_coverage")
+    weighted = covered = 0.0
+    for i, reading in enumerate(readings):
+        if not reading.usable:
+            continue
+        left = max(window.start, reading.timestamp)
+        right = min(window.end, reading.timestamp + window.max_hold)
+        if i + 1 < len(readings):
+            right = min(right, readings[i + 1].timestamp)
+        seconds = (right - left).total_seconds()
+        if seconds <= 0:
+            continue
+        value = reading.temperature_c
+        assert value is not None
+        weighted += value * seconds
+        covered += seconds
 
-    mean = sum(samples) / len(samples)
-    return Summary(mean, window.seconds, 1.0, "ok")
+    coverage = covered / window.seconds
+    if covered == 0 or coverage < window.min_coverage:
+        return Summary(None, covered, coverage, "insufficient_coverage")
+    return Summary(weighted / covered, covered, coverage, "ok")

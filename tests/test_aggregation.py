@@ -68,3 +68,9 @@ class AggregationTests(unittest.TestCase):
         self.assertIsNone(result.mean_c)
         self.assertEqual(result.covered_seconds, 0)
         self.assertEqual(result.status, "insufficient_coverage")
+
+    def test_expired_pre_window_is_not_carried(self):
+        rows = [sample(-20, 100), sample(30, 24)]
+        result = summarize(rows, window(hold=20, coverage=0))
+        self.assertEqual(result.mean_c, 24)
+        self.assertEqual(result.covered_seconds, 1200)
