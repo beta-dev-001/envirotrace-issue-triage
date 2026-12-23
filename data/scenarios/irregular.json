@@ -1,0 +1,8 @@
+{
+  "input": "../readings.csv",
+  "station": "park-north",
+  "start": "2026-11-03T08:00:00Z",
+  "end": "2026-11-03T09:00:00Z",
+  "max_hold_minutes": 45,
+  "min_coverage": 0.8
+}

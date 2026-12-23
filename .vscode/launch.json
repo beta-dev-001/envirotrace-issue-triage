@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Inspect irregular temperature report",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "envirotrace",
+      "args": ["report", "data/scenarios/irregular.json"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Inspect stale telemetry report",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "envirotrace",
+      "args": ["report", "data/scenarios/stale.json"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
