@@ -1,10 +1,10 @@
 name: Telemetry issue triage
 on:
   issues:
-    types: [opened]
+    types: [opened, edited]
 permissions:
   contents: read
-  issues: read
+  issues: write
 concurrency:
   group: telemetry-triage-${{ github.event.issue.number }}
   cancel-in-progress: false
@@ -25,4 +25,4 @@ jobs:
         with:
           script: |
             const { triage } = require('./scripts/triage.cjs');
-            await triage({ github, context, core, apply: false });
+            await triage({ github, context, core, apply: true });
