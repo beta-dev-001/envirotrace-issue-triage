@@ -34,3 +34,12 @@ All station names, timestamps and values are made-up demonstration fixtures.
 The source repository is a prepared starting project with a deliberately
 incomplete aggregation routine. Do not represent the supplied code and tests
 as implementation performed during a later recording.
+
+## GitHub telemetry incident triage (ENV-203)
+
+The starter includes a telemetry issue form and a read-only triage workflow
+that logs its decisions. Run the local classifier tests with:
+    node --test scripts/triage.test.cjs
+See docs/ENV-203.md for the approved sandbox activation and verification scope.
+The triage repository contains no calibration submodule or external
+calibration dependency; the submodule exercise is a separate fixture.

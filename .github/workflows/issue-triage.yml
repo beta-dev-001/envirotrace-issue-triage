@@ -1,0 +1,28 @@
+name: Telemetry issue triage
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+  issues: read
+concurrency:
+  group: telemetry-triage-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test classifier and label synchronization
+        run: node --test scripts/triage.test.cjs
+      - name: Reconcile incident labels
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { triage } = require('./scripts/triage.cjs');
+            await triage({ github, context, core, apply: false });
